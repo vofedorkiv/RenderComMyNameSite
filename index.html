@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volodymyr Fedorkiv</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <h1 id="name">Volodymyr Fedorkiv</h1>
+    <p class="subtitle">Welcome to my silly static site!</p>
+
+    <div class="card" id="joke-card">
+      <h2>Funny Feature: Magic Mood Button</h2>
+      <p id="joke-text">Click the button and watch the page react.</p>
+      <button id="mood-btn">Show Mood</button>
+    </div>
+
+    <div class="card" id="emoji-rain">
+      <h2>Emoji Rain</h2>
+      <p>Press the button below to spawn surprise emojis (use your keyboard too!).</p>
+      <button id="rain-btn">Start Emoji Rain</button>
+      <div id="rain-area"></div>
+    </div>
+
+    <footer>Made by <strong>Volodymyr Fedorkiv</strong> with a bit of humor.</footer>
+  </div>
+
+  <script>
+    const moods = [
+      "😀 Ready to conquer the day!",
+      "🤓 Nerd level: Expert.",
+      "😎 Chill mode activated.",
+      "👾 Bug detected, deploying patch.",
+      "🎉 Congratulations, you clicked!"
+    ];
+
+    document.getElementById('mood-btn').addEventListener('click', () => {
+      const jokeText = document.getElementById('joke-text');
+      const mood = moods[Math.floor(Math.random() * moods.length)];
+      jokeText.textContent = mood;
+      document.body.classList.toggle('twinkle');
+    });
+
+    function createEmoji() {
+      const emojis = ['😄', '💥', '🧠', '🚀', '🐱', '🍕', '🎩', '🌟'];
+      const emoji = document.createElement('span');
+      emoji.className = 'emoji';
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 90 + '%';
+      emoji.style.animationDuration = (2 + Math.random() * 3) + 's';
+      document.getElementById('rain-area').appendChild(emoji);
+      setTimeout(() => emoji.remove(), 5500);
+    }
+
+    let rainTimer;
+    document.getElementById('rain-btn').addEventListener('click', () => {
+      if (rainTimer) {
+        clearInterval(rainTimer);
+        rainTimer = null;
+        document.getElementById('rain-btn').textContent = 'Start Emoji Rain';
+      } else {
+        rainTimer = setInterval(createEmoji, 200);
+        document.getElementById('rain-btn').textContent = 'Stop Emoji Rain';
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'e' || event.key === 'E') {
+        createEmoji();
+      }
+    });
+  </script>
+</body>
+</html>
